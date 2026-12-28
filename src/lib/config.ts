@@ -24,8 +24,9 @@ export function getConfig(): Config {
     pixelsUrl: process.env.PIXELS_URL,
     privateMode: !!process.env.PRIVATE_MODE,
     sessionDeletionEnabled: isRelationalOnly(),
-    telemetryDisabled: !!process.env.DISABLE_TELEMETRY,
+    // This fork never reports to umami.is, and upstream releases are not releases of this app.
+    telemetryDisabled: true,
     trackerScriptName: process.env.TRACKER_SCRIPT_NAME,
-    updatesDisabled: !!process.env.DISABLE_UPDATES,
+    updatesDisabled: true,
   };
 }

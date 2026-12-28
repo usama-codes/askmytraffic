@@ -22,7 +22,7 @@ import { UpdateNotice } from './UpdateNotice';
 export function App({ children }) {
   const { user, isLoading, error } = useLoginQuery();
   const config = useConfig();
-  const { pathname, router, teamId } = useNavigation();
+  const { router, teamId } = useNavigation();
   const { billingStatus, isOwner, isLoading: isSubscriptionLoading } = useSubscription(teamId);
   const isBillingPastDue = config.cloudMode && billingStatus === 'past_due';
   const isBlockedTeam = !!teamId && isBillingPastDue;
@@ -124,9 +124,6 @@ export function App({ children }) {
       {needsTwoFactorSetup && <TwoFactorSetupModal required={true} />}
       {passwordChangeRequired && !needsTwoFactorSetup && <PasswordChangeRequiredModal />}
       <UpdateNotice user={user} config={config} />
-      {process.env.NODE_ENV === 'production' && !pathname.includes('/share/') && (
-        <Script src={`${process.env.basePath || ''}/telemetry.js`} />
-      )}
       {process.env.selfTrack && (
         <Script
           async
