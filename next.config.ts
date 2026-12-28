@@ -207,6 +207,7 @@ if (isProd && cloudMode) {
 
 /** @type {import('next').NextConfig} */
 export default withNextIntl({
+  agentRules: false,
   reactStrictMode: false,
   devIndicators: {
     position: 'bottom-right',
