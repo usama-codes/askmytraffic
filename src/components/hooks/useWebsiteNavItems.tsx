@@ -6,6 +6,7 @@ import {
   Eye,
   Flame,
   Megaphone,
+  MessageCircleQuestion,
   Search,
   Sheet,
   Tag,
@@ -46,6 +47,12 @@ export function useWebsiteNavItems(websiteId: string) {
           label: t(labels.overview),
           icon: <Eye />,
           path: renderPath(''),
+        },
+        {
+          id: 'ask',
+          label: 'Ask',
+          icon: <MessageCircleQuestion />,
+          path: renderPath('/ask'),
         },
         {
           id: 'events',

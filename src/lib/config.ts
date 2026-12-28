@@ -1,6 +1,8 @@
+import { isAiEnabled } from '@/lib/ask/provider';
 import { isRelationalOnly } from '@/lib/db';
 
 export type Config = {
+  aiEnabled: boolean;
   cloudMode: boolean;
   faviconUrl?: string;
   linksUrl?: string;
@@ -18,6 +20,7 @@ export type Config = {
  */
 export function getConfig(): Config {
   return {
+    aiEnabled: isAiEnabled(),
     cloudMode: !!process.env.CLOUD_MODE,
     faviconUrl: process.env.FAVICON_URL,
     linksUrl: process.env.LINKS_URL,

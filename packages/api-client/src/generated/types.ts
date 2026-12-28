@@ -1390,6 +1390,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/websites/{websiteId}/ask': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create or update websites website id ask */
+    post: operations['postWebsitesWebsiteIdAsk'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/websites/{websiteId}/attribution': {
     parameters: {
       query?: never;
@@ -2250,6 +2267,23 @@ export interface paths {
      * @description Returns click or scroll heatmap data for the website, optionally for a single page path, along with the pages that have recorded data.
      */
     get: operations['getWebsiteHeatmaps'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/websites/{websiteId}/insights': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get websites website id insights */
+    get: operations['getWebsitesWebsiteIdInsights'];
     put?: never;
     post?: never;
     delete?: never;
@@ -13335,6 +13369,141 @@ export interface operations {
       };
     };
   };
+  postWebsitesWebsiteIdAsk: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description ID of the website. */
+        websiteId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** @description End of the date range as a Unix timestamp in milliseconds. */
+          endAt: number;
+          history?: {
+            answer: string;
+            question: string;
+          }[];
+          question: string;
+          /** @description Start of the date range as a Unix timestamp in milliseconds. */
+          startAt: number;
+          /** @description IANA time zone used to interpret dates and group results, for example America/New_York. */
+          timezone?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description The operation completed successfully. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json':
+            | {
+                /** @description Error details returned when the operation fails. */
+                error: {
+                  code: string;
+                  /** @description Human-readable explanation of the result. */
+                  message: string;
+                  status: number;
+                };
+              }
+            | {
+                answer: string;
+                evidence: {
+                  /** @description Data returned by the operation. */
+                  data: {
+                    [key: string]: unknown;
+                  };
+                  input: {
+                    [key: string]: unknown;
+                  };
+                  /** @description Title of the page. */
+                  title: string;
+                  tool: string;
+                }[];
+                ungrounded: string[];
+              };
+        };
+      };
+      /** @description Bad request. */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "bad-request",
+           *         "message": "Bad request.",
+           *         "status": 400
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+      /** @description Unauthorized. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "unauthorized",
+           *         "message": "Unauthorized.",
+           *         "status": 401
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+      /** @description The operation completed successfully. */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** @description Error details returned when the operation fails. */
+            error: {
+              code: string;
+              /** @description Human-readable explanation of the result. */
+              message: string;
+              status: number;
+            };
+          };
+        };
+      };
+      /** @description Service unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "service-unavailable",
+           *         "message": "Service unavailable.",
+           *         "status": 503
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
   getWebsiteAttribution: {
     parameters: {
       query: {
@@ -19453,6 +19622,157 @@ export interface operations {
            *         "code": "not-found",
            *         "message": "Not found.",
            *         "status": 404
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
+  getWebsitesWebsiteIdInsights: {
+    parameters: {
+      query: {
+        /** @description End of the date range as a Unix timestamp in milliseconds. */
+        endAt: number;
+        /** @description Start of the date range as a Unix timestamp in milliseconds. */
+        startAt: number;
+      };
+      header?: never;
+      path: {
+        /** @description ID of the website. */
+        websiteId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The operation completed successfully. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            changePercent: {
+              /** @description Pageview counts for the selected period. */
+              pageviews: number;
+              /** @description Unique visitor counts for the selected period. */
+              visitors: number;
+              /** @description Visit counts for the selected period. */
+              visits: number;
+            };
+            current: {
+              averageVisitDurationSeconds: number;
+              bounceRate: number;
+              /** @description Pageview counts for the selected period. */
+              pageviews: number;
+              /** @description Unique visitor counts for the selected period. */
+              visitors: number;
+              /** @description Visit counts for the selected period. */
+              visits: number;
+            };
+            drivers: {
+              channel: {
+                change: number;
+                /** @description Display name of the resource. */
+                name: string;
+                previous: number;
+                value: number;
+              }[];
+              /** @description Country code of the visitor. */
+              country: {
+                change: number;
+                /** @description Display name of the resource. */
+                name: string;
+                previous: number;
+                value: number;
+              }[];
+              /** @description Device category used by the visitor. */
+              device: {
+                change: number;
+                /** @description Display name of the resource. */
+                name: string;
+                previous: number;
+                value: number;
+              }[];
+              path: {
+                change: number;
+                /** @description Display name of the resource. */
+                name: string;
+                previous: number;
+                value: number;
+              }[];
+              /** @description URL of the referring page. */
+              referrer: {
+                change: number;
+                /** @description Display name of the resource. */
+                name: string;
+                previous: number;
+                value: number;
+              }[];
+            };
+            lowTraffic: boolean;
+            notes: {
+              date: string;
+              /** @description Text of the annotation. */
+              note: string;
+            }[];
+            previous: {
+              averageVisitDurationSeconds: number;
+              bounceRate: number;
+              /** @description Pageview counts for the selected period. */
+              pageviews: number;
+              /** @description Unique visitor counts for the selected period. */
+              visitors: number;
+              /** @description Visit counts for the selected period. */
+              visits: number;
+            };
+            previousRange: {
+              /** @description End of the date range as a Unix timestamp in milliseconds. */
+              endAt: string;
+              /** @description Start of the date range as a Unix timestamp in milliseconds. */
+              startAt: string;
+            };
+            range: {
+              /** @description End of the date range as a Unix timestamp in milliseconds. */
+              endAt: string;
+              /** @description Start of the date range as a Unix timestamp in milliseconds. */
+              startAt: string;
+            };
+          };
+        };
+      };
+      /** @description Bad request. */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "bad-request",
+           *         "message": "Bad request.",
+           *         "status": 400
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+      /** @description Unauthorized. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "unauthorized",
+           *         "message": "Unauthorized.",
+           *         "status": 401
            *       }
            *     }
            */

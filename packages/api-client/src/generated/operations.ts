@@ -3216,6 +3216,14 @@ export const operations = {
     ],
     hasBody: false,
   },
+  getWebsitesWebsiteIdInsights: {
+    operationId: 'getWebsitesWebsiteIdInsights',
+    method: 'get',
+    path: '/api/websites/{websiteId}/insights',
+    pathParams: ['websiteId'],
+    queryParams: ['startAt', 'endAt'],
+    hasBody: false,
+  },
   getWebsiteUtmMetrics: {
     operationId: 'getWebsiteUtmMetrics',
     method: 'get',
@@ -3320,6 +3328,14 @@ export const operations = {
     pathParams: [],
     queryParams: [],
     hasBody: false,
+  },
+  postWebsitesWebsiteIdAsk: {
+    operationId: 'postWebsitesWebsiteIdAsk',
+    method: 'post',
+    path: '/api/websites/{websiteId}/ask',
+    pathParams: ['websiteId'],
+    queryParams: [],
+    hasBody: true,
   },
   record: {
     operationId: 'record',
@@ -5352,6 +5368,17 @@ export abstract class GeneratedUmamiClient {
   }
 
   /**
+   * Get websites website id insights
+   * `GET /api/websites/{websiteId}/insights`
+   */
+  getWebsitesWebsiteIdInsights(
+    input: OperationInput<'getWebsitesWebsiteIdInsights'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'getWebsitesWebsiteIdInsights'>> {
+    return this.execute('getWebsitesWebsiteIdInsights', input, options);
+  }
+
+  /**
    * Get website UTM metrics
    * Returns pageview counts grouped by a UTM parameter, such as source, medium, campaign, term, or content, for the selected date range.
    * `GET /api/websites/{websiteId}/utm/metrics`
@@ -5433,6 +5460,17 @@ export abstract class GeneratedUmamiClient {
     options?: RequestOptions,
   ): Promise<OperationOutput<'logout'>> {
     return this.execute('logout', input, options);
+  }
+
+  /**
+   * Create or update websites website id ask
+   * `POST /api/websites/{websiteId}/ask`
+   */
+  postWebsitesWebsiteIdAsk(
+    input: OperationInput<'postWebsitesWebsiteIdAsk'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'postWebsitesWebsiteIdAsk'>> {
+    return this.execute('postWebsitesWebsiteIdAsk', input, options);
   }
 
   /**
