@@ -1,5 +1,5 @@
 :root {
-  --zen-font-family: var(--font-inter), sans-serif;
+  --zen-font-family: var(--font-body), sans-serif;
 }
 
 /* Preserve the brand accent when Zen applies its light or dark theme tokens. */
@@ -7,7 +7,7 @@
 [data-theme="light"],
 [data-theme="dark"],
 .dark {
-  --zen-primary: oklch(62.3% 0.214 259.815);
+  --zen-primary: oklch(50% 0.098 215);
   --zen-primary-fg: oklch(98.5% 0 0);
 }
 
