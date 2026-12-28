@@ -31,6 +31,9 @@ export class AiError extends Error {
   }
 }
 
+/** Hosted models are often overloaded for a moment, so a 503 is worth one more try. */
+const RETRY_DELAY = 1500;
+
 const TIMEOUT = Number(process.env.AI_TIMEOUT_MS) || 60_000;
 
 export function isAiEnabled() {
@@ -46,9 +49,12 @@ export const createChat =
     }
 
     let response: Response;
-
-    try {
-      response = await fetch(`${process.env.AI_BASE_URL.replace(/\/+$/, '')}/chat/completions`, {
+    const signal = AbortSignal.any([
+      AbortSignal.timeout(TIMEOUT),
+      ...(cancelled ? [cancelled] : []),
+    ]);
+    const send = () =>
+      fetch(`${process.env.AI_BASE_URL.replace(/\/+$/, '')}/chat/completions`, {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
@@ -59,8 +65,16 @@ export const createChat =
           messages,
           ...(tools.length ? { tools } : {}),
         }),
-        signal: AbortSignal.any([AbortSignal.timeout(TIMEOUT), ...(cancelled ? [cancelled] : [])]),
+        signal,
       });
+
+    try {
+      response = await send();
+
+      if (response.status === 503) {
+        await new Promise(resolve => setTimeout(resolve, RETRY_DELAY));
+        response = await send();
+      }
     } catch {
       throw new AiError('ai-unavailable', 'The AI model did not respond. Try again in a moment.');
     }

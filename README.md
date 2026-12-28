@@ -6,7 +6,7 @@ Privacy-friendly web analytics that tells you what changed, and answers question
 
 Tidemark is a fork of [Umami](https://github.com/umami-software/umami). Umami provides the tracking, dashboards, reports, teams and API. Tidemark adds the analyst.
 
-![The Ask page: a question box above a summary of which channels, countries and pages moved](docs/ask.png)
+![The Ask page answering which day was busiest, with a chart of the data it used](docs/ask.png)
 
 ## What this fork adds
 
@@ -38,16 +38,17 @@ To fill it with sample data, run `pnpm db:seed --days 60`.
 
 ### Turn on Ask
 
-Add these to `.env` and restart. This example uses a local Ollama model:
+Add these to `.env` and restart. This example uses Google Gemini, which has a free plan ([get a key](https://aistudio.google.com/apikey)):
 
 ```bash
-AI_BASE_URL=http://localhost:11434/v1
-AI_MODEL=qwen3:1.7b
+AI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
+AI_MODEL=gemini-flash-lite-latest
+AI_API_KEY=your-key
 ```
 
-A local model on a computer without a graphics card can take several minutes to answer. If answers time out, raise `AI_TIMEOUT_MS`, up to 300000 (five minutes) for each step.
+Your website's totals, page names, referrers and team notes are sent to that service when someone asks a question. Free plans may use what you send to improve their products, so check the terms first.
 
-For a hosted service, also set `AI_API_KEY`. Your website's totals, page names, referrers and team notes are then sent to that service when someone asks a question.
+To keep everything on your own computer, use Ollama with `AI_BASE_URL=http://localhost:11434/v1` and no key. Without a graphics card, answers can take several minutes. If they time out, raise `AI_TIMEOUT_MS`, up to 300000 (five minutes) for each step.
 
 ## How Ask works
 

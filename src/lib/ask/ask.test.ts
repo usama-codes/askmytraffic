@@ -232,4 +232,24 @@ describe('createChat', () => {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
   });
+
+  test('tries once more when the provider is briefly overloaded', async () => {
+    vi.useFakeTimers();
+    vi.stubEnv('AI_BASE_URL', 'http://ai.test/v1');
+    vi.stubEnv('AI_MODEL', 'test');
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(new Response('', { status: 503 }))
+      .mockResolvedValueOnce(Response.json({ choices: [{ message: say('Hello.') }] }));
+    vi.stubGlobal('fetch', fetch);
+    const reply = createChat()([{ role: 'user', content: 'hi' }], []);
+
+    await vi.runAllTimersAsync();
+
+    expect((await reply).content).toBe('Hello.');
+    expect(fetch).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
 });

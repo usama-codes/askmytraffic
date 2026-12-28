@@ -150,10 +150,16 @@ export const ASK_TOOLS: Record<string, AskTool> = {
               );
             }
 
-            // Small models misread long series, so point out the busiest hour, day or month.
+            // Models misread and mis-add long series, so give the busiest point and the totals.
             if (tool.name === 'get_website_traffic' && data.pageviews?.length) {
               data.busiest = data.pageviews.reduce((best: any, point: any) =>
                 point.value > best.value ? point : best,
+              );
+              data.total = Object.fromEntries(
+                ['pageviews', 'visits'].map(name => [
+                  name,
+                  data[name].reduce((sum: number, point: any) => sum + point.value, 0),
+                ]),
               );
             }
 
