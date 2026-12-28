@@ -22,6 +22,7 @@ const defaultLocale = process.env.DEFAULT_LOCALE || '';
 const forceSSL = process.env.FORCE_SSL || '';
 const trackerScriptName = process.env.TRACKER_SCRIPT_NAME || '';
 const trackerScriptURL = process.env.TRACKER_SCRIPT_URL || '';
+const demoMode = process.env.DEMO_MODE || '';
 const selfTrack = process.env.UMAMI_SELF_TRACK || '';
 const selfRecord = process.env.UMAMI_SELF_RECORD || '';
 
@@ -176,6 +177,16 @@ const redirects = [
     permanent: false,
   },
 ];
+
+// A public demo opens on the shared website, and does not accept tracking data from strangers.
+if (demoMode) {
+  redirects.push({ source: '/', destination: '/share/demo/ask?date=7day', permanent: false });
+  redirects.push({
+    source: '/api/:path(send|batch|record)',
+    destination: '/share/demo',
+    permanent: false,
+  });
+}
 
 // Adding rewrites + headers for all alternative tracker script names.
 if (trackerScriptName) {

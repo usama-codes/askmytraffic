@@ -22,9 +22,18 @@ export async function GET(
 
   const { websiteId } = await params;
 
-  if (!auth.user || !(await canViewWebsite({ user: auth.user }, websiteId))) {
+  // A share link only includes this page when its owner switched it on.
+  const isShared = !auth.user;
+  const isAllowed = !isShared || auth.shareToken?.parameters?.ask === true;
+
+  if (!isAllowed || !(await canViewWebsite(auth, websiteId))) {
     return unauthorized();
   }
 
-  return json(await comparePeriods({ websiteId, ...query }, createAskContext(request)));
+  return json(
+    await comparePeriods(
+      { websiteId, ...query, includeNotes: !isShared },
+      createAskContext(request),
+    ),
+  );
 }

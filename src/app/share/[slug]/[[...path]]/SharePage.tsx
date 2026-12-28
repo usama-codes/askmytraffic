@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { BoardViewPage } from '@/app/(main)/boards/[boardId]/BoardViewPage';
 import { LinkPage } from '@/app/(main)/links/[linkId]/LinkPage';
 import { PixelPage } from '@/app/(main)/pixels/[pixelId]/PixelPage';
+import { AskPage } from '@/app/(main)/websites/[websiteId]/ask/AskPage';
 import { AttributionPage } from '@/app/(main)/websites/[websiteId]/(reports)/attribution/AttributionPage';
 import { BreakdownPage } from '@/app/(main)/websites/[websiteId]/(reports)/breakdown/BreakdownPage';
 import { FunnelsPage } from '@/app/(main)/websites/[websiteId]/(reports)/funnels/FunnelsPage';
@@ -32,6 +33,7 @@ import { ShareNav } from './ShareNav';
 const PAGE_COMPONENTS: Record<string, React.ComponentType<{ websiteId: string }>> = {
   '': WebsitePage,
   overview: WebsitePage,
+  ask: AskPage,
   events: EventsPage,
   sessions: SessionsPage,
   realtime: RealtimePage,

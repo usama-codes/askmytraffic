@@ -3,7 +3,7 @@ import { Button, Column, Row, Text } from '@umami/react-zen';
 import { useState } from 'react';
 import { WebsiteControls } from '@/app/(main)/websites/[websiteId]/WebsiteControls';
 import { Panel } from '@/components/common/Panel';
-import { useApi, useConfig, useDateRange, useTimezone } from '@/components/hooks';
+import { useApi, useConfig, useDateRange, useShare, useTimezone } from '@/components/hooks';
 import type { AskResult } from '@/lib/ask/agent';
 import { Answer } from './Answer';
 import styles from './Ask.module.css';
@@ -24,6 +24,7 @@ interface Turn extends AskResult {
 }
 
 export function AskPage({ websiteId }: { websiteId: string }) {
+  const isShared = !!useShare();
   const { aiEnabled } = useConfig();
   const { post, useMutation } = useApi();
   const { timezone } = useTimezone();
@@ -58,6 +59,18 @@ export function AskPage({ websiteId }: { websiteId: string }) {
       mutate(value);
     }
   };
+
+  // Questions cost the owner money, so share links only get the summary.
+  if (isShared) {
+    return (
+      <Column gap>
+        <WebsiteControls websiteId={websiteId} allowFilter={false} />
+        <Panel>
+          <WhatChanged websiteId={websiteId} startAt={startAt} endAt={endAt} />
+        </Panel>
+      </Column>
+    );
+  }
 
   return (
     <Column gap>

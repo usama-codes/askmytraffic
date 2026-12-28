@@ -25,6 +25,7 @@ async function relationalQuery(websiteId: string) {
     from website_event
     where website_id = {{websiteId::uuid}}
     and created_at >= {{startDate}}
+    and created_at <= now()
     `,
     { websiteId, startDate },
     FUNCTION_NAME,

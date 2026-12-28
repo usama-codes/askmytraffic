@@ -3,6 +3,7 @@ export const SHARE_NAV_ITEMS = [
     section: 'traffic',
     items: [
       { id: 'overview', label: 'overview' },
+      { id: 'ask', label: 'What changed' },
       { id: 'events', label: 'events' },
       { id: 'sessions', label: 'sessions' },
       { id: 'compare', label: 'compare' },

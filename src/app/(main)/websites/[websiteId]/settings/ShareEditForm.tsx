@@ -155,7 +155,11 @@ export function ShareEditForm({
                   <Column gap="1">
                     {section.items.map(item => (
                       <FormField key={item.id} name={item.id}>
-                        <Checkbox>{t((labels as any)[item.label])}</Checkbox>
+                        <Checkbox>
+                          {(labels as any)[item.label]
+                            ? t((labels as any)[item.label])
+                            : item.label}
+                        </Checkbox>
                       </FormField>
                     ))}
                   </Column>

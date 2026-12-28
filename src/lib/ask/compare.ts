@@ -81,7 +81,18 @@ const toIso = (range: { startAt: number; endAt: number }) => ({
 });
 
 export async function comparePeriods(
-  { websiteId, startAt, endAt }: { websiteId: string; startAt: number; endAt: number },
+  {
+    websiteId,
+    startAt,
+    endAt,
+    includeNotes = true,
+  }: {
+    websiteId: string;
+    startAt: number;
+    endAt: number;
+    /** Team notes are written for the team, so leave them out of public share links. */
+    includeNotes?: boolean;
+  },
   context: ToolContext,
 ): Promise<Comparison> {
   const periods = getPeriods(startAt, endAt);
@@ -101,7 +112,7 @@ export async function comparePeriods(
   const [now, before, notes, ...rows] = await Promise.all([
     run('get_website_stats', range),
     run('get_website_stats', previousRange),
-    run('get_annotations', range),
+    includeNotes ? run('get_annotations', range) : ({} as any),
     ...DIMENSIONS.flatMap(type => [
       run('get_website_metrics', { ...range, type, limit: 500 }),
       run('get_website_metrics', { ...previousRange, type, limit: 500 }),

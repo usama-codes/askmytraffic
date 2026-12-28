@@ -11,7 +11,7 @@ import {
 import { IconLabel } from '@/components/common/IconLabel';
 import Link from '@/components/common/Link';
 import { useMessages, useNavigation, useShare } from '@/components/hooks';
-import { AlignEndHorizontal, Clock, Eye, PanelLeft, Sheet, Tag, User } from '@/components/icons';
+import { AlignEndHorizontal, Clock, Eye, PanelLeft, Sheet, Tag, TrendingUp, User } from '@/components/icons';
 import { LanguageButton } from '@/components/input/LanguageButton';
 import { PreferencesButton } from '@/components/input/PreferencesButton';
 import { Funnel, Gauge, Lightning, Magnet, Money, Network, Path, Target } from '@/components/svg';
@@ -56,6 +56,7 @@ export function ShareNav({
       label: t(labels.traffic),
       items: [
         { id: 'overview', label: t(labels.overview), icon: <Eye />, path: renderPath('') },
+        { id: 'ask', label: 'What changed', icon: <TrendingUp />, path: renderPath('/ask') },
         { id: 'events', label: t(labels.events), icon: <Lightning />, path: renderPath('/events') },
         {
           id: 'sessions',

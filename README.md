@@ -50,6 +50,17 @@ Your website's totals, page names, referrers and team notes are sent to that ser
 
 To keep everything on your own computer, use Ollama with `AI_BASE_URL=http://localhost:11434/v1` and no key. Without a graphics card, answers can take several minutes. If they time out, raise `AI_TIMEOUT_MS`, up to 300000 (five minutes) for each step.
 
+## Host a public demo
+
+Set `DEMO_MODE=1` and a random `CRON_SECRET`, then prepare the database before the site goes online:
+
+```bash
+pnpm db:seed --days 63 --clear
+DEMO_ADMIN_PASSWORD=a-long-password pnpm demo:setup
+```
+
+Visitors land on a read-only share link. Tracking requests are refused, and a daily job moves the oldest sample data forward so the demo stays current. Do not use demo mode with real data: it changes dates.
+
 ## How Ask works
 
 1. The question goes to the model with a fixed set of read-only tools, built on Umami's own MCP tools.
