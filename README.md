@@ -4,6 +4,8 @@
 
 Privacy-friendly web analytics that tells you what changed, and answers questions about your traffic in plain language.
 
+**[Try the live demo](https://tidemark-inky.vercel.app)** (sample data, no sign-in). It shows everything except Ask, which needs an AI key.
+
 Tidemark is a fork of [Umami](https://github.com/umami-software/umami). Umami provides the tracking, dashboards, reports, teams and API. Tidemark adds the analyst.
 
 ![The Ask page answering which day was busiest, with a chart of the data it used](docs/ask.png)
