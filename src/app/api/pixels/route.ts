@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { uuid } from '@/lib/crypto';
 import { isEntityIdInUse } from '@/lib/entity';
+import { getHostedLimits, isHosted } from '@/lib/hosted';
+import { DAY, takeLimit, tooManyRequests } from '@/lib/rate-limit';
 import { getQueryFilters, parseRequest } from '@/lib/request';
 import { badRequest, json, unauthorized } from '@/lib/response';
 import { pagingParams, searchParams, sortingParams } from '@/lib/schema';
@@ -49,6 +51,13 @@ export async function POST(request: Request) {
 
   if (!canCreate) {
     return unauthorized();
+  }
+
+  if (
+    isHosted() &&
+    !(await takeLimit(`create:${auth.user.id}`, getHostedLimits().dailyItems, DAY))
+  ) {
+    return tooManyRequests('You have reached the daily limit. Try again tomorrow.');
   }
 
   // Ids share one namespace with every entity and user; see isEntityIdInUse.

@@ -1,4 +1,5 @@
 import { corsPreflight, getApiCorsHeaders, withCorsHeaders } from '@/lib/cors';
+import { isHosted } from '@/lib/hosted';
 import { getRecorderConfig } from '@/lib/recorder';
 import { parseRequest } from '@/lib/request';
 import { getWebsite } from '@/queries/prisma';
@@ -25,7 +26,7 @@ export async function GET(
     'Cache-Control': 'public, max-age=60, stale-while-revalidate=300',
   };
 
-  if (!website || !website.recorderEnabled) {
+  if (!website || !website.recorderEnabled || isHosted()) {
     return Response.json({ enabled: false }, { headers });
   }
 

@@ -1,6 +1,7 @@
 export * from './annotation';
 export * from './apiKey';
 export * from './board';
+export * from './invite';
 export * from './link';
 export * from './pixel';
 export * from './report';

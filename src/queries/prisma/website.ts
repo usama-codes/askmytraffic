@@ -338,6 +338,11 @@ export async function deleteWebsite(websiteId: string) {
   });
 }
 
+/** Includes websites added to a team, so teams are not a way around the limit. */
+export async function getCreatedWebsiteCount(userId: string) {
+  return prisma.client.website.count({ where: { createdBy: userId, deletedAt: null } });
+}
+
 export async function getWebsiteCount(userId: string) {
   return prisma.client.website.count({
     where: {

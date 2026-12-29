@@ -303,6 +303,9 @@ const operation2 = defineOperation({
                         ],
                         description: 'Session replay and heatmap recording configuration.',
                       },
+                      askEnabled: {
+                        type: 'boolean',
+                      },
                     },
                     required: [
                       'id',
@@ -317,6 +320,7 @@ const operation2 = defineOperation({
                       'teamId',
                       'recorderEnabled',
                       'replayConfig',
+                      'askEnabled',
                     ],
                   },
                 },
@@ -429,6 +433,9 @@ const operation2 = defineOperation({
                         ],
                         description: 'Session replay and heatmap recording configuration.',
                       },
+                      askEnabled: {
+                        type: 'boolean',
+                      },
                     },
                     required: [
                       'id',
@@ -443,6 +450,7 @@ const operation2 = defineOperation({
                       'teamId',
                       'recorderEnabled',
                       'replayConfig',
+                      'askEnabled',
                     ],
                   },
                   description: 'ID of the user who created the resource.',

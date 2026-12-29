@@ -63,6 +63,20 @@ DEMO_ADMIN_PASSWORD=a-long-password pnpm demo:setup
 
 Visitors land on a read-only share link. Tracking requests are refused, and a daily job moves the oldest sample data forward so the demo stays current. Do not use demo mode with real data: it changes dates.
 
+## Share one copy with other people
+
+Set `HOSTED_MODE=1` and a random `CRON_SECRET`, and change the `admin` password before the site goes online. Hosted mode adds:
+
+- Limits: 3 websites per person (`MAX_WEBSITES`) and 2,000 page views and events per website per day (`MAX_DAILY_EVENTS`).
+- Automatic deletion of visits after 180 days (`RETENTION_DAYS`), by a daily job at `/cron/cleanup`.
+- Permission before Ask sends anything to the AI service, for each website.
+- No session recordings.
+- `/privacy` and `/terms` pages. They describe this project's own setup, so rewrite them, and the contact link in [`src/lib/brand.ts`](src/lib/brand.ts), for yours.
+
+To add people, open Admin, Users, Invite someone. Each link makes one account and expires after 7 days.
+
+On Vercel, also set `CLIENT_IP_HEADER=x-real-ip`, so visitors cannot fake their address to get around sign-in limits.
+
 ## How Ask works
 
 1. The question goes to the model with a fixed set of read-only tools, built on Umami's own MCP tools.

@@ -5,6 +5,8 @@ import { canCreateTeamWebsite, canCreateWebsite } from '@/permissions';
 import { createPixel } from '@/queries/prisma';
 import { POST } from './route';
 
+vi.mock('@/lib/prisma', () => ({ default: {} }));
+
 vi.mock('@/lib/request', () => ({
   getQueryFilters: vi.fn(),
   parseRequest: vi.fn(),

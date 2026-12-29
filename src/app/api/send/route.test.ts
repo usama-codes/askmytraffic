@@ -11,7 +11,9 @@ import { getSalt, hash, secret, uuid } from '@/lib/crypto';
 import { getClientInfo, hasBlockedIp } from '@/lib/detect';
 import { createToken, parseToken } from '@/lib/jwt';
 import { fetchWebsite } from '@/lib/load';
+import prisma from '@/lib/prisma';
 import { parseRequest } from '@/lib/request';
+import { getLink } from '@/queries/prisma';
 import {
   createSession,
   saveEvent,
@@ -35,6 +37,13 @@ vi.mock('@/lib/load', () => ({
 
 vi.mock('@/lib/request', () => ({
   parseRequest: vi.fn(),
+}));
+
+vi.mock('@/lib/prisma', () => ({ default: { writeRawQuery: vi.fn() } }));
+
+vi.mock('@/queries/prisma', () => ({
+  getLink: vi.fn(),
+  getPixel: vi.fn(),
 }));
 
 vi.mock('@/queries/sql', () => ({
@@ -104,7 +113,13 @@ function makeComputedSessionId(
   const createdAt = new Date(timestamp * 1000);
   const sessionSalt = getSalt(process.env.SALT_ROTATION, createdAt);
 
-  return uuid(sourceId, defaultClientInfo.ip, defaultClientInfo.userAgent, sessionSalt, distinctId ?? '');
+  return uuid(
+    sourceId,
+    defaultClientInfo.ip,
+    defaultClientInfo.userAgent,
+    sessionSalt,
+    distinctId ?? '',
+  );
 }
 
 beforeEach(() => {
@@ -1068,5 +1083,37 @@ describe('client salt', () => {
 
     expect(body.sessionId).toBe(anonBody.sessionId);
     expect(saveSessionLinkMock.mock.calls[0][0]).toMatchObject({ sessionId: anonBody.sessionId });
+  });
+});
+
+describe('hosted mode', () => {
+  const writeRawQueryMock = vi.mocked(prisma.writeRawQuery);
+  const payload = { website: WEBSITE_ID, hostname: 'example.com', url: '/' };
+
+  beforeEach(() => {
+    vi.stubEnv('HOSTED_MODE', '1');
+    vi.stubEnv('MAX_DAILY_EVENTS', '10');
+    saveEventMock.mockClear();
+
+    return () => vi.unstubAllEnvs();
+  });
+
+  test('records visits up to the daily limit and refuses the rest', async () => {
+    writeRawQueryMock.mockResolvedValueOnce([{ count: 10 }]);
+    expect((await callPOST({ type: 'event', payload })).status).toBe(200);
+    expect(saveEventMock).toHaveBeenCalledTimes(1);
+
+    writeRawQueryMock.mockResolvedValueOnce([{ count: 11 }]);
+    expect((await callPOST({ type: 'event', payload })).status).toBe(429);
+    expect(saveEventMock).toHaveBeenCalledTimes(1);
+  });
+
+  test('refuses links that do not exist, so made-up ids cannot fill the database', async () => {
+    vi.mocked(getLink).mockResolvedValueOnce(null);
+
+    const response = await callPOST({ type: 'event', payload: { link: LINK_ID, url: '/' } });
+
+    expect(response.status).toBe(400);
+    expect(saveEventMock).not.toHaveBeenCalled();
   });
 });

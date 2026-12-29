@@ -1,10 +1,12 @@
 import { saveAuth } from '@/lib/auth';
 import { PARTIAL_AUTH_TOKEN_TYPE, ROLES } from '@/lib/constants';
 import { hash, secret } from '@/lib/crypto';
+import { getIpAddress } from '@/lib/ip';
 import { createSecureToken } from '@/lib/jwt';
 import { addTeamBillingStatus } from '@/lib/load';
 import { checkPassword, hasDefaultPassword } from '@/lib/password';
 import prisma from '@/lib/prisma';
+import { clearLimit, MINUTE, takeLimit, tooManyRequests } from '@/lib/rate-limit';
 import redis from '@/lib/redis';
 import { parseRequest } from '@/lib/request';
 import { json, serviceUnavailable, unauthorized } from '@/lib/response';
@@ -22,11 +24,24 @@ export async function POST(request: Request) {
 
   const { username, password } = body;
 
+  // Counted per person and address, so a stranger cannot lock someone else out.
+  const ip = getIpAddress(request.headers);
+  const limitKey = `login:${ip}:${username.toLowerCase()}`;
+
+  if (
+    !(await takeLimit(`login:${ip}`, 100, 15 * MINUTE)) ||
+    !(await takeLimit(limitKey, 10, 15 * MINUTE))
+  ) {
+    return tooManyRequests('Too many attempts. Try again in 15 minutes.');
+  }
+
   const user = await getUserByUsername(username, { includePassword: true });
 
   if (!user || !checkPassword(password, user.password)) {
     return unauthorized({ code: 'incorrect-username-password' });
   }
+
+  await clearLimit(limitKey);
 
   const { id, role, createdAt } = user;
   const passwordChangeRequired = hasDefaultPassword(user);

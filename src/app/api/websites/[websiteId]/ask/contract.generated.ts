@@ -79,73 +79,46 @@ const operation1 = defineOperation({
         content: {
           'application/json': {
             schema: {
-              anyOf: [
-                {
-                  type: 'object',
-                  properties: {
-                    error: {
-                      type: 'object',
-                      properties: {
-                        message: {
-                          type: 'string',
-                          description: 'Human-readable explanation of the result.',
-                        },
-                        code: {
-                          type: 'string',
-                        },
-                        status: {
-                          type: 'number',
-                        },
-                      },
-                      required: ['message', 'code', 'status'],
-                      description: 'Error details returned when the operation fails.',
-                    },
-                  },
-                  required: ['error'],
+              type: 'object',
+              properties: {
+                answer: {
+                  type: 'string',
                 },
-                {
-                  type: 'object',
-                  properties: {
-                    answer: {
-                      type: 'string',
-                    },
-                    evidence: {
-                      type: 'array',
-                      items: {
-                        type: 'object',
-                        properties: {
-                          tool: {
-                            type: 'string',
-                          },
-                          title: {
-                            type: 'string',
-                            description: 'Title of the page.',
-                          },
-                          input: {
-                            type: 'object',
-                            properties: {},
-                            additionalProperties: {},
-                          },
-                          data: {
-                            type: 'object',
-                            properties: {},
-                            additionalProperties: {},
-                            description: 'Data returned by the operation.',
-                          },
-                        },
-                        required: ['tool', 'title', 'input', 'data'],
-                      },
-                    },
-                    ungrounded: {
-                      type: 'array',
-                      items: {
+                evidence: {
+                  type: 'array',
+                  items: {
+                    type: 'object',
+                    properties: {
+                      tool: {
                         type: 'string',
                       },
+                      title: {
+                        type: 'string',
+                        description: 'Title of the page.',
+                      },
+                      input: {
+                        type: 'object',
+                        properties: {},
+                        additionalProperties: {},
+                      },
+                      data: {
+                        type: 'object',
+                        properties: {},
+                        additionalProperties: {},
+                        description: 'Data returned by the operation.',
+                      },
                     },
+                    required: ['tool', 'title', 'input', 'data'],
                   },
-                  required: ['answer', 'evidence', 'ungrounded'],
                 },
-              ],
+                ungrounded: {
+                  type: 'array',
+                  items: {
+                    type: 'string',
+                  },
+                },
+              },
+              required: ['answer', 'evidence', 'ungrounded'],
             },
           },
         },
@@ -184,32 +157,19 @@ const operation1 = defineOperation({
           },
         },
       },
-      '429': {
-        description: 'The operation completed successfully.',
+      '403': {
+        description: 'Forbidden.',
         content: {
           'application/json': {
-            schema: {
-              type: 'object',
-              properties: {
-                error: {
-                  type: 'object',
-                  properties: {
-                    message: {
-                      type: 'string',
-                      description: 'Human-readable explanation of the result.',
-                    },
-                    code: {
-                      type: 'string',
-                    },
-                    status: {
-                      type: 'number',
-                    },
-                  },
-                  required: ['message', 'code', 'status'],
-                  description: 'Error details returned when the operation fails.',
-                },
+            example: {
+              error: {
+                message: 'Forbidden.',
+                code: 'forbidden',
+                status: 403,
               },
-              required: ['error'],
+            },
+            schema: {
+              $ref: '#/components/schemas/ApiError',
             },
           },
         },

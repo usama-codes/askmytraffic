@@ -7,10 +7,12 @@ import {
   Heading,
   Icon,
   PasswordField,
+  Row,
   TextField,
 } from '@umami/react-zen';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useMessages, useUpdateQuery } from '@/components/hooks';
+import { useConfig, useMessages, useUpdateQuery } from '@/components/hooks';
 import { Logo } from '@/components/svg';
 import { APP_NAME } from '@/lib/brand';
 import { setClientAuthToken } from '@/lib/client';
@@ -20,6 +22,7 @@ import { setUser } from '@/store/app';
 export function LoginForm() {
   const { t, labels, getErrorMessage } = useMessages();
   const router = useRouter();
+  const { hosted } = useConfig();
   const { mutateAsync, error } = useUpdateQuery('/auth/login');
 
   const handleSubmit = async (data: any) => {
@@ -77,6 +80,12 @@ export function LoginForm() {
           </FormSubmitButton>
         </FormButtons>
       </Form>
+      {hosted && (
+        <Row gap="4">
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+        </Row>
+      )}
     </Column>
   );
 }

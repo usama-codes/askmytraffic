@@ -2,5 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "npx --yes pnpm@12.3.4 install --frozen-lockfile",
-  "crons": [{ "path": "/demo/refresh", "schedule": "0 1 * * *" }]
+  "crons": [
+    { "path": "/demo/refresh", "schedule": "0 1 * * *" },
+    { "path": "/cron/cleanup", "schedule": "0 2 * * *" }
+  ]
 }

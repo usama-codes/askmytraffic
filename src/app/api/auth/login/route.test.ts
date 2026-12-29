@@ -14,6 +14,8 @@ const mocks = vi.hoisted(() => ({
   isTwoFactorConfigured: vi.fn(),
   getTwoFactorRequiredReason: vi.fn(),
   addTeamBillingStatus: vi.fn(),
+  takeLimit: vi.fn(async () => true),
+  clearLimit: vi.fn(),
 }));
 
 vi.mock('@/lib/request', () => ({
@@ -42,6 +44,12 @@ vi.mock('@/lib/prisma', () => ({
 
 vi.mock('@/lib/jwt', () => ({
   createSecureToken: mocks.createSecureToken,
+}));
+
+vi.mock('@/lib/rate-limit', async importOriginal => ({
+  ...(await importOriginal<typeof import('@/lib/rate-limit')>()),
+  takeLimit: mocks.takeLimit,
+  clearLimit: mocks.clearLimit,
 }));
 
 vi.mock('@/lib/crypto', () => ({
@@ -92,6 +100,9 @@ beforeEach(() => {
   mocks.isTwoFactorConfigured.mockReset();
   mocks.getTwoFactorRequiredReason.mockReset();
   mocks.addTeamBillingStatus.mockReset();
+
+  mocks.takeLimit.mockReset();
+  mocks.takeLimit.mockResolvedValue(true);
 
   mocks.parseRequest.mockResolvedValue({
     body: { username: 'alice', password: 'secret' },
@@ -191,4 +202,13 @@ test('POST does not restrict the session when 2FA cannot be configured', async (
     { userId: 'user-1', role: 'admin', pwd: 'pwd-fingerprint' },
     'app-secret',
   );
+});
+
+test('POST stops checking passwords after too many attempts', async () => {
+  mocks.takeLimit.mockResolvedValueOnce(true).mockResolvedValueOnce(false);
+
+  const response = await POST(new Request('http://localhost/api/auth/login', { method: 'POST' }));
+
+  expect(response.status).toBe(429);
+  expect(mocks.checkPassword).not.toHaveBeenCalled();
 });

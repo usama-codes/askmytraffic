@@ -5,11 +5,14 @@ import { CACHE_TOKEN_TYPE, COLLECTION_TYPE, EVENT_TYPE, FIELD_LENGTH } from '@/l
 import { hash, secret } from '@/lib/crypto';
 import { getClientInfo, hasBlockedIp } from '@/lib/detect';
 import { truncateString } from '@/lib/format';
+import { getHostedLimits, isHosted } from '@/lib/hosted';
 import { createToken, parseToken } from '@/lib/jwt';
 import { fetchWebsite } from '@/lib/load';
+import { DAY, takeLimit, tooManyRequests } from '@/lib/rate-limit';
 import { parseRequest } from '@/lib/request';
 import { badRequest, forbidden, json, serverError } from '@/lib/response';
 import { safeDecodeURI, safeDecodeURIComponent } from '@/lib/url';
+import { getLink, getPixel } from '@/queries/prisma';
 import {
   createSession,
   saveEvent,
@@ -101,6 +104,18 @@ export async function POST(request: Request) {
     // IP block
     if (await hasBlockedIp(ip)) {
       return forbidden();
+    }
+
+    if (isHosted()) {
+      const source = websiteId || (linkId ? await getLink(linkId) : await getPixel(pixelId));
+
+      if (!source) {
+        return badRequest({ message: 'Link or pixel not found.' });
+      }
+
+      if (!(await takeLimit(`events:${sourceId}`, getHostedLimits().dailyEvents, DAY))) {
+        return tooManyRequests('Daily limit reached.');
+      }
     }
 
     const createdAt = timestamp !== undefined ? new Date(timestamp * 1000) : new Date();
