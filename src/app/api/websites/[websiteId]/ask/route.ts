@@ -1,12 +1,12 @@
 import { z } from 'zod';
 import { ask } from '@/lib/ask/agent';
 import { createAskContext } from '@/lib/ask/context';
+import { getConnection } from '@/lib/ask/key';
 import { takeQuestion } from '@/lib/ask/limit';
-import { AiError, createChat, isAiEnabled } from '@/lib/ask/provider';
-import { isAskAllowed } from '@/lib/hosted';
+import { AiError, createChat } from '@/lib/ask/provider';
 import { tooManyRequests } from '@/lib/rate-limit';
 import { parseRequest } from '@/lib/request';
-import { forbidden, json, serviceUnavailable, unauthorized } from '@/lib/response';
+import { json, serviceUnavailable, unauthorized } from '@/lib/response';
 import { canViewWebsite } from '@/permissions';
 import { getWebsite } from '@/queries/prisma';
 
@@ -42,17 +42,13 @@ export async function POST(
     return unauthorized();
   }
 
-  if (!isAiEnabled()) {
+  const connection = await getConnection(auth.user.id);
+
+  if (!connection) {
     return serviceUnavailable({
       code: 'ai-not-configured',
       message: 'No AI model is connected yet.',
     });
-  }
-
-  const website = await getWebsite(websiteId);
-
-  if (!isAskAllowed(website)) {
-    return forbidden({ code: 'ask-off', message: 'Ask is turned off for this website.' });
   }
 
   if (!(await takeQuestion(auth.user.id))) {
@@ -62,12 +58,14 @@ export async function POST(
     );
   }
 
+  const website = await getWebsite(websiteId);
+
   try {
     return json(
       await ask(
         { ...body, websiteId, websiteName: website?.name ?? '' },
         createAskContext(request),
-        createChat(request.signal),
+        createChat(request.signal, connection),
       ),
     );
   } catch (e) {

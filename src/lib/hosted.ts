@@ -1,6 +1,6 @@
 /**
  * Hosted mode is one copy of the app shared by several people. It adds limits, automatic
- * deletion of old data, and asks for permission before sending totals to an AI service.
+ * deletion of old data, and has each person add their own AI key.
  */
 const positive = (value: string | undefined, fallback: number) => {
   const number = Number(value);
@@ -19,7 +19,3 @@ export const getHostedLimits = () => ({
   dailyItems: 20,
   retentionDays: positive(process.env.RETENTION_DAYS, 180),
 });
-
-/** On a shared copy, the website's owner has to turn Ask on first. */
-export const isAskAllowed = (website: { askEnabled: boolean } | null) =>
-  !isHosted() || !!website?.askEnabled;

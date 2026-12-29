@@ -36,7 +36,6 @@ export const websiteSchema = z
     deletedAt: nullableDateTimeSchema,
     recorderEnabled: z.boolean(),
     replayConfig: replayConfigSchema.nullable(),
-    askEnabled: z.boolean(),
     shareId: z.string().nullable(),
     user: websiteUserSchema.optional(),
   })

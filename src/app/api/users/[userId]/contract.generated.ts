@@ -169,6 +169,33 @@ const operation2 = defineOperation({
                   },
                   required: ['id', 'userId', 'updatedAt', 'attempts', 'lockedUntil'],
                 },
+                aiKey: {
+                  type: 'object',
+                  properties: {
+                    model: {
+                      type: 'string',
+                    },
+                    userId: {
+                      type: 'string',
+                      description: 'ID of the associated user.',
+                    },
+                    createdAt: {
+                      type: 'string',
+                      format: 'date-time',
+                      description: 'Date and time the record was created.',
+                    },
+                    provider: {
+                      type: 'string',
+                    },
+                    keyEncrypted: {
+                      type: 'string',
+                    },
+                    last4: {
+                      type: 'string',
+                    },
+                  },
+                  required: ['model', 'userId', 'createdAt', 'provider', 'keyEncrypted', 'last4'],
+                },
                 id: {
                   type: 'string',
                   description: 'Unique identifier of the resource.',
@@ -303,9 +330,6 @@ const operation2 = defineOperation({
                         ],
                         description: 'Session replay and heatmap recording configuration.',
                       },
-                      askEnabled: {
-                        type: 'boolean',
-                      },
                     },
                     required: [
                       'id',
@@ -320,7 +344,6 @@ const operation2 = defineOperation({
                       'teamId',
                       'recorderEnabled',
                       'replayConfig',
-                      'askEnabled',
                     ],
                   },
                 },
@@ -433,9 +456,6 @@ const operation2 = defineOperation({
                         ],
                         description: 'Session replay and heatmap recording configuration.',
                       },
-                      askEnabled: {
-                        type: 'boolean',
-                      },
                     },
                     required: [
                       'id',
@@ -450,7 +470,6 @@ const operation2 = defineOperation({
                       'teamId',
                       'recorderEnabled',
                       'replayConfig',
-                      'askEnabled',
                     ],
                   },
                   description: 'ID of the user who created the resource.',
@@ -968,6 +987,9 @@ const operation2 = defineOperation({
                       type: 'number',
                       description: 'API keys associated with the user.',
                     },
+                    aiKey: {
+                      type: 'number',
+                    },
                   },
                   required: [
                     'websites',
@@ -982,12 +1004,14 @@ const operation2 = defineOperation({
                     'twoFactorOtpUseds',
                     'twoFactorRateLimit',
                     'apiKeys',
+                    'aiKey',
                   ],
                 },
               },
               required: [
                 'twoFactorAuth',
                 'twoFactorRateLimit',
+                'aiKey',
                 'id',
                 'createdAt',
                 'username',

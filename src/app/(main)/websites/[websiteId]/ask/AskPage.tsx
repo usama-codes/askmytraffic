@@ -3,18 +3,12 @@ import { Button, Column, Row, Text } from '@umami/react-zen';
 import { useState } from 'react';
 import { WebsiteControls } from '@/app/(main)/websites/[websiteId]/WebsiteControls';
 import { Panel } from '@/components/common/Panel';
-import {
-  useApi,
-  useConfig,
-  useDateRange,
-  useShare,
-  useTimezone,
-  useWebsite,
-} from '@/components/hooks';
+import { useApi, useConfig, useDateRange, useShare, useTimezone } from '@/components/hooks';
 import type { AskResult } from '@/lib/ask/agent';
 import { Answer } from './Answer';
 import styles from './Ask.module.css';
-import { AskConsent, AskOffButton } from './AskConsent';
+import { AskKeyForm, AskKeyInfo, useAiKey } from './AskKey';
+import { ExampleAnswers } from './ExampleAnswers';
 import { WhatChanged } from './WhatChanged';
 
 const SUGGESTIONS = [
@@ -33,8 +27,13 @@ interface Turn extends AskResult {
 
 export function AskPage({ websiteId }: { websiteId: string }) {
   const isShared = !!useShare();
-  const { aiEnabled, hosted } = useConfig();
-  const website = useWebsite();
+  const { aiEnabled: appAiEnabled, demo, hosted } = useConfig();
+  const {
+    data: aiKey,
+    isLoading: isKeyLoading,
+    refetch: refetchKey,
+  } = useAiKey(hosted && !isShared);
+  const aiEnabled = hosted ? !!aiKey : appAiEnabled;
   const { post, useMutation } = useApi();
   const { timezone } = useTimezone();
   const { dateRange } = useDateRange({ timezone });
@@ -77,15 +76,16 @@ export function AskPage({ websiteId }: { websiteId: string }) {
         <Panel>
           <WhatChanged websiteId={websiteId} startAt={startAt} endAt={endAt} />
         </Panel>
+        {demo && <ExampleAnswers />}
       </Column>
     );
   }
 
-  if (hosted && aiEnabled && !website?.askEnabled) {
+  if (hosted && !aiKey) {
     return (
       <Column gap>
         <WebsiteControls websiteId={websiteId} allowFilter={false} />
-        <AskConsent websiteId={websiteId} />
+        {!isKeyLoading && <AskKeyForm onSave={refetchKey} />}
         <Panel>
           <WhatChanged websiteId={websiteId} startAt={startAt} endAt={endAt} />
         </Panel>
@@ -141,7 +141,7 @@ export function AskPage({ websiteId }: { websiteId: string }) {
             restart. The summary below works without one.
           </Text>
         )}
-        {hosted && aiEnabled && <AskOffButton websiteId={websiteId} />}
+        {hosted && aiKey && <AskKeyInfo info={aiKey} onRemove={refetchKey} />}
         <div role="status">
           {isPending && <Text color="muted">Checking the data for “{variables}”</Text>}
         </div>

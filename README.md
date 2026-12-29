@@ -1,12 +1,12 @@
 <img src="public/android-chrome-192x192.png" width="64" alt="">
 
-# Tidemark
+# AskMyTraffic
 
 Privacy-friendly web analytics that tells you what changed, and answers questions about your traffic in plain language.
 
-**[Try the live demo](https://tidemark-inky.vercel.app)** (sample data, no sign-in). It shows everything except Ask, which needs an AI key.
+**[Try the live demo](https://askmytraffic-demo.vercel.app)** (sample data, no sign-in). Ask is shown with saved answers, because live questions need an AI key.
 
-Tidemark is a fork of [Umami](https://github.com/umami-software/umami). Umami provides the tracking, dashboards, reports, teams and API. Tidemark adds the analyst.
+AskMyTraffic is a fork of [Umami](https://github.com/umami-software/umami). Umami provides the tracking, dashboards, reports, teams and API. AskMyTraffic adds the analyst.
 
 ![The Ask page answering which day was busiest, with a chart of the data it used](docs/ask.png)
 
@@ -69,7 +69,7 @@ Set `HOSTED_MODE=1` and a random `CRON_SECRET`, and change the `admin` password 
 
 - Limits: 3 websites per person (`MAX_WEBSITES`) and 2,000 page views and events per website per day (`MAX_DAILY_EVENTS`).
 - Automatic deletion of visits after 180 days (`RETENTION_DAYS`), by a daily job at `/cron/cleanup`.
-- Permission before Ask sends anything to the AI service, for each website.
+- Ask uses each person's own AI key (Google Gemini, OpenAI or OpenRouter), stored encrypted with `APP_SECRET`. The `AI_*` settings are ignored.
 - No session recordings.
 - `/privacy` and `/terms` pages. They describe this project's own setup, so rewrite them, and the contact link in [`src/lib/brand.ts`](src/lib/brand.ts), for yours.
 
@@ -97,4 +97,4 @@ For tracking setup and the API, see [Umami's documentation](https://umami.is/doc
 
 ## License
 
-[MIT](LICENSE). Original work copyright Umami Software, Inc. Tidemark is not affiliated with or endorsed by Umami.
+[MIT](LICENSE). Original work copyright Umami Software, Inc. AskMyTraffic is not affiliated with or endorsed by Umami.
