@@ -194,6 +194,14 @@ export const operations = {
     queryParams: [],
     hasBody: false,
   },
+  deleteInvitesInviteId: {
+    operationId: 'deleteInvitesInviteId',
+    method: 'delete',
+    path: '/api/invites/{inviteId}',
+    pathParams: ['inviteId'],
+    queryParams: [],
+    hasBody: false,
+  },
   deleteLink: {
     operationId: 'deleteLink',
     method: 'delete',
@@ -859,6 +867,14 @@ export const operations = {
       'match',
       'period',
     ],
+    hasBody: false,
+  },
+  getInvites: {
+    operationId: 'getInvites',
+    method: 'get',
+    path: '/api/invites',
+    pathParams: [],
+    queryParams: [],
     hasBody: false,
   },
   getLink: {
@@ -3329,6 +3345,22 @@ export const operations = {
     queryParams: [],
     hasBody: false,
   },
+  postInvites: {
+    operationId: 'postInvites',
+    method: 'post',
+    path: '/api/invites',
+    pathParams: [],
+    queryParams: [],
+    hasBody: true,
+  },
+  postInvitesAccept: {
+    operationId: 'postInvitesAccept',
+    method: 'post',
+    path: '/api/invites/accept',
+    pathParams: [],
+    queryParams: [],
+    hasBody: true,
+  },
   postWebsitesWebsiteIdAsk: {
     operationId: 'postWebsitesWebsiteIdAsk',
     method: 'post',
@@ -3820,6 +3852,17 @@ export abstract class GeneratedUmamiClient {
   }
 
   /**
+   * Delete invites invite id
+   * `DELETE /api/invites/{inviteId}`
+   */
+  deleteInvitesInviteId(
+    input: OperationInput<'deleteInvitesInviteId'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'deleteInvitesInviteId'>> {
+    return this.execute('deleteInvitesInviteId', input, options);
+  }
+
+  /**
    * Delete a tracked link
    * Deletes the specified tracked link after checking the caller's permission to remove it.
    * `DELETE /api/links/{linkId}`
@@ -4189,6 +4232,17 @@ export abstract class GeneratedUmamiClient {
     options?: RequestOptions,
   ): Promise<OperationOutput<'getEventDataValues'>> {
     return this.execute('getEventDataValues', input, options);
+  }
+
+  /**
+   * Get invites
+   * `GET /api/invites`
+   */
+  getInvites(
+    input?: OperationInput<'getInvites'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'getInvites'>> {
+    return this.execute('getInvites', input, options);
   }
 
   /**
@@ -5460,6 +5514,28 @@ export abstract class GeneratedUmamiClient {
     options?: RequestOptions,
   ): Promise<OperationOutput<'logout'>> {
     return this.execute('logout', input, options);
+  }
+
+  /**
+   * Create or update invites
+   * `POST /api/invites`
+   */
+  postInvites(
+    input: OperationInput<'postInvites'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'postInvites'>> {
+    return this.execute('postInvites', input, options);
+  }
+
+  /**
+   * Create or update invites accept
+   * `POST /api/invites/accept`
+   */
+  postInvitesAccept(
+    input: OperationInput<'postInvitesAccept'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'postInvitesAccept'>> {
+    return this.execute('postInvitesAccept', input, options);
   }
 
   /**

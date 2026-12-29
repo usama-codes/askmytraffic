@@ -5,6 +5,7 @@ import { CACHE_TOKEN_TYPE, HEATMAP_EVENT_TYPE } from '@/lib/constants';
 import { corsPreflight, withCorsHeaders } from '@/lib/cors';
 import { secret } from '@/lib/crypto';
 import { getClientInfo, hasBlockedIp } from '@/lib/detect';
+import { isHosted } from '@/lib/hosted';
 import { parseToken } from '@/lib/jwt';
 import { fetchAccount, fetchTeam, isWebsiteCollectionBlocked } from '@/lib/load';
 import { getRecorderConfig } from '@/lib/recorder';
@@ -166,7 +167,8 @@ export async function POST(request: Request) {
     const replayEnabled = recorderConfig.replayEnabled === true;
     const heatmapEnabled = recorderConfig.heatmapEnabled === true;
 
-    if (!website.recorderEnabled) {
+    // Recordings are too large, and too personal, for a shared copy.
+    if (!website.recorderEnabled || isHosted()) {
       return withCorsHeaders(json({ ok: false, reason: 'recorder_disabled' }));
     }
 

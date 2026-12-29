@@ -1,77 +1,41 @@
-import { Button, Column, Row, useToast } from '@umami/react-zen';
+import { Button, useToast } from '@umami/react-zen';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { IconLabel } from '@/components/common/IconLabel';
-import { useConfig, useMessages, useModified } from '@/components/hooks';
+import { useMessages, useModified, useNavigation } from '@/components/hooks';
 import { Plus } from '@/components/icons';
 import { DialogButton } from '@/components/input/DialogButton';
-import { WebsiteTrackingCode } from './[websiteId]/settings/WebsiteTrackingCode';
 import { WebsiteAddForm } from './WebsiteAddForm';
 
 export function WebsiteAddButton({ teamId, onSave }: { teamId: string; onSave?: () => void }) {
   const { t, labels, messages } = useMessages();
   const { toast } = useToast();
   const { touch } = useModified();
-  const { cloudMode } = useConfig();
+  const { renderUrl } = useNavigation();
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
-  const [createdWebsite, setCreatedWebsite] = useState<{ id: string } | null>(null);
 
   const handleSave = async (website: { id: string }) => {
     toast(t(messages.saved));
     touch('websites');
     onSave?.();
-
-    if (cloudMode) {
-      setCreatedWebsite(website);
-    } else {
-      setIsOpen(false);
-    }
-  };
-
-  const handleOpenChange = (open: boolean) => {
-    setIsOpen(open);
-
-    if (!open) {
-      setCreatedWebsite(null);
-    }
+    setIsOpen(false);
+    router.push(renderUrl(`/websites/${website.id}/setup`, false));
   };
 
   return (
     <>
-      <Button onPress={() => handleOpenChange(true)} variant="primary">
+      <Button onPress={() => setIsOpen(true)} variant="primary">
         <IconLabel icon={<Plus />} label={t(labels.addWebsite)} />
       </Button>
       <DialogButton
-        title={createdWebsite ? t(labels.trackingCode) : t(labels.addWebsite)}
-        width={createdWebsite ? '720px' : '400px'}
+        title={t(labels.addWebsite)}
+        width="400px"
         isOpen={isOpen}
-        onOpenChange={handleOpenChange}
+        onOpenChange={setIsOpen}
       >
-        {({ close }) =>
-          createdWebsite ? (
-            <TrackingCodeStep websiteId={createdWebsite.id} onClose={() => handleOpenChange(false)} />
-          ) : (
-            <WebsiteAddForm
-              teamId={teamId}
-              onSave={handleSave}
-              onClose={close}
-              closeOnSave={!cloudMode}
-            />
-          )
-        }
+        {({ close }) => <WebsiteAddForm teamId={teamId} onSave={handleSave} onClose={close} />}
       </DialogButton>
     </>
-  );
-}
-
-function TrackingCodeStep({ websiteId, onClose }: { websiteId: string; onClose: () => void }) {
-  const { t, labels } = useMessages();
-
-  return (
-    <Column gap="4">
-      <WebsiteTrackingCode websiteId={websiteId} showHeader={false} />
-      <Row justifyContent="flex-end" paddingTop="2">
-        <Button onPress={onClose}>{t(labels.close)}</Button>
-      </Row>
-    </Column>
   );
 }

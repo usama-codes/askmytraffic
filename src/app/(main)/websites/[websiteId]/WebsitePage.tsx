@@ -8,6 +8,7 @@ import { UnitFilter } from '@/components/input/UnitFilter';
 import type { AnnotationRange } from '@/lib/annotations';
 import { AnnotationsButton } from './annotations/AnnotationsButton';
 import { AnnotationsModal } from './annotations/AnnotationsModal';
+import { SetupNotice } from './setup/SetupNotice';
 import { WebsiteChart } from './WebsiteChart';
 import { WebsiteControls } from './WebsiteControls';
 import { WebsiteMetricsBar } from './WebsiteMetricsBar';
@@ -18,6 +19,7 @@ export function WebsitePage({ websiteId }: { websiteId: string }) {
 
   return (
     <Column gap>
+      <SetupNotice websiteId={websiteId} />
       <WebsiteControls websiteId={websiteId} allowBounceFilter={true} />
       <WebsiteMetricsBar websiteId={websiteId} showChange={true} />
       <Panel minHeight="520px">

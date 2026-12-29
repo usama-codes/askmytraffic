@@ -3,10 +3,18 @@ import { Button, Column, Row, Text } from '@umami/react-zen';
 import { useState } from 'react';
 import { WebsiteControls } from '@/app/(main)/websites/[websiteId]/WebsiteControls';
 import { Panel } from '@/components/common/Panel';
-import { useApi, useConfig, useDateRange, useShare, useTimezone } from '@/components/hooks';
+import {
+  useApi,
+  useConfig,
+  useDateRange,
+  useShare,
+  useTimezone,
+  useWebsite,
+} from '@/components/hooks';
 import type { AskResult } from '@/lib/ask/agent';
 import { Answer } from './Answer';
 import styles from './Ask.module.css';
+import { AskConsent, AskOffButton } from './AskConsent';
 import { WhatChanged } from './WhatChanged';
 
 const SUGGESTIONS = [
@@ -25,7 +33,8 @@ interface Turn extends AskResult {
 
 export function AskPage({ websiteId }: { websiteId: string }) {
   const isShared = !!useShare();
-  const { aiEnabled } = useConfig();
+  const { aiEnabled, hosted } = useConfig();
+  const website = useWebsite();
   const { post, useMutation } = useApi();
   const { timezone } = useTimezone();
   const { dateRange } = useDateRange({ timezone });
@@ -65,6 +74,18 @@ export function AskPage({ websiteId }: { websiteId: string }) {
     return (
       <Column gap>
         <WebsiteControls websiteId={websiteId} allowFilter={false} />
+        <Panel>
+          <WhatChanged websiteId={websiteId} startAt={startAt} endAt={endAt} />
+        </Panel>
+      </Column>
+    );
+  }
+
+  if (hosted && aiEnabled && !website?.askEnabled) {
+    return (
+      <Column gap>
+        <WebsiteControls websiteId={websiteId} allowFilter={false} />
+        <AskConsent websiteId={websiteId} />
         <Panel>
           <WhatChanged websiteId={websiteId} startAt={startAt} endAt={endAt} />
         </Panel>
@@ -120,6 +141,7 @@ export function AskPage({ websiteId }: { websiteId: string }) {
             restart. The summary below works without one.
           </Text>
         )}
+        {hosted && aiEnabled && <AskOffButton websiteId={websiteId} />}
         <div role="status">
           {isPending && <Text color="muted">Checking the data for “{variables}”</Text>}
         </div>

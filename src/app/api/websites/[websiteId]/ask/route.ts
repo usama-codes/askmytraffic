@@ -3,8 +3,10 @@ import { ask } from '@/lib/ask/agent';
 import { createAskContext } from '@/lib/ask/context';
 import { takeQuestion } from '@/lib/ask/limit';
 import { AiError, createChat, isAiEnabled } from '@/lib/ask/provider';
+import { isAskAllowed } from '@/lib/hosted';
+import { tooManyRequests } from '@/lib/rate-limit';
 import { parseRequest } from '@/lib/request';
-import { json, serviceUnavailable, unauthorized } from '@/lib/response';
+import { forbidden, json, serviceUnavailable, unauthorized } from '@/lib/response';
 import { canViewWebsite } from '@/permissions';
 import { getWebsite } from '@/queries/prisma';
 
@@ -47,20 +49,18 @@ export async function POST(
     });
   }
 
-  if (!takeQuestion(auth.user.id)) {
-    return Response.json(
-      {
-        error: {
-          message: 'You have reached the hourly question limit. Try again later.',
-          code: 'too-many-questions',
-          status: 429,
-        },
-      },
-      { status: 429 },
-    );
+  const website = await getWebsite(websiteId);
+
+  if (!isAskAllowed(website)) {
+    return forbidden({ code: 'ask-off', message: 'Ask is turned off for this website.' });
   }
 
-  const website = await getWebsite(websiteId);
+  if (!(await takeQuestion(auth.user.id))) {
+    return tooManyRequests(
+      'You have reached the hourly question limit. Try again later.',
+      'too-many-questions',
+    );
+  }
 
   try {
     return json(

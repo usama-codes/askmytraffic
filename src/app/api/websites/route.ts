@@ -1,12 +1,19 @@
 import { ENTITY_TYPE } from '@/lib/constants';
 import { uuid } from '@/lib/crypto';
 import { isEntityIdInUse } from '@/lib/entity';
+import { getHostedLimits, isHosted } from '@/lib/hosted';
 import { fetchAccount, fetchTeam } from '@/lib/load';
 import { getQueryFilters, parseRequest } from '@/lib/request';
-import { badRequest, json, unauthorized } from '@/lib/response';
+import { badRequest, forbidden, json, unauthorized } from '@/lib/response';
 import { getCloudWebsiteLimit } from '@/lib/subscription';
 import { canCreateTeamWebsite, canCreateWebsite } from '@/permissions';
-import { createShare, createWebsite, getTeamWebsiteCount, getWebsiteCount } from '@/queries/prisma';
+import {
+  createShare,
+  createWebsite,
+  getCreatedWebsiteCount,
+  getTeamWebsiteCount,
+  getWebsiteCount,
+} from '@/queries/prisma';
 import { getAllUserWebsitesIncludingTeamAccess, getUserWebsites } from '@/queries/prisma/website';
 import { createWebsiteRequestSchema, listWebsitesQuerySchema } from './request-schema';
 
@@ -58,6 +65,14 @@ export async function POST(request: Request) {
 
   if (!canCreate) {
     return unauthorized();
+  }
+
+  if (isHosted() && !auth.user.isAdmin) {
+    const { websites } = getHostedLimits();
+
+    if ((await getCreatedWebsiteCount(auth.user.id)) >= websites) {
+      return forbidden({ message: `You can add up to ${websites} websites.` });
+    }
   }
 
   // Ids share one namespace with every entity and user; see isEntityIdInUse.

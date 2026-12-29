@@ -109,6 +109,7 @@ model Website {
 
   recorderEnabled Boolean @default(false) @map("recorder_enabled")
   replayConfig    Json?   @map("replay_config")
+  askEnabled      Boolean @default(false) @map("ask_enabled")
 
   user                User?                @relation("user", fields: [userId], references: [id])
   createUser          User?                @relation("createUser", fields: [createdBy], references: [id])
@@ -581,4 +582,24 @@ model ErrorRateLimit {
   count     Int
 
   @@map("error_rate_limit")
+}
+
+model Invite {
+  id        String    @id @map("invite_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash") @db.Char(64)
+  note      String    @db.VarChar(100)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(6)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(6)
+
+  @@map("invite")
+}
+
+model RateLimit {
+  key       String   @id @db.VarChar(200)
+  count     Int
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+
+  @@index([expiresAt])
+  @@map("rate_limit")
 }

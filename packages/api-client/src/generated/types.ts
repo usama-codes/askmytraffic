@@ -510,6 +510,58 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/invites': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get invites */
+    get: operations['getInvites'];
+    put?: never;
+    /** Create or update invites */
+    post: operations['postInvites'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/invites/{inviteId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete invites invite id */
+    delete: operations['deleteInvitesInviteId'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/invites/accept': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create or update invites accept */
+    post: operations['postInvitesAccept'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/links': {
     parameters: {
       query?: never;
@@ -3298,6 +3350,7 @@ export interface components {
       y: number;
     };
     UpdateWebsiteRequest: {
+      askEnabled?: boolean;
       /** @description Domain name associated with the resource. */
       domain?: string;
       /** @description Display name of the resource. */
@@ -3308,6 +3361,7 @@ export interface components {
       shareId?: string | null;
     };
     Website: {
+      askEnabled: boolean;
       /** @description Date and time the record was created. */
       createdAt: string | null;
       /** @description ID of the user who created the resource. */
@@ -5049,6 +5103,7 @@ export interface operations {
             count: number;
             /** @description Data returned by the operation. */
             data: ({
+              askEnabled: boolean;
               /**
                * Format: date-time
                * @description Date and time the record was created.
@@ -6690,6 +6745,251 @@ export interface operations {
       };
     };
   };
+  getInvites: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The operation completed successfully. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /**
+             * Format: date-time
+             * @description Date and time the record was created.
+             */
+            createdAt: string;
+            /**
+             * Format: date-time
+             * @description Date and time the credential expires.
+             */
+            expiresAt: string;
+            /** @description Unique identifier of the resource. */
+            id: string;
+            /** @description Text of the annotation. */
+            note: string;
+          }[];
+        };
+      };
+      /** @description Unauthorized. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "unauthorized",
+           *         "message": "Unauthorized.",
+           *         "status": 401
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
+  postInvites: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** @description Text of the annotation. */
+          note: string;
+        };
+      };
+    };
+    responses: {
+      /** @description The operation completed successfully. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /**
+             * Format: date-time
+             * @description Date and time the credential expires.
+             */
+            expiresAt: string;
+            /** @description Unique identifier of the resource. */
+            id: string;
+            /** @description Text of the annotation. */
+            note: string;
+            token: string;
+          };
+        };
+      };
+      /** @description Bad request. */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "bad-request",
+           *         "message": "Bad request.",
+           *         "status": 400
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+      /** @description Unauthorized. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "unauthorized",
+           *         "message": "Unauthorized.",
+           *         "status": 401
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
+  deleteInvitesInviteId: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        inviteId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The operation completed successfully. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /**
+             * @description Whether the operation succeeded.
+             * @constant
+             */
+            ok: true;
+          };
+        };
+      };
+      /** @description Unauthorized. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "unauthorized",
+           *         "message": "Unauthorized.",
+           *         "status": 401
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+      /** @description Not found. */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "not-found",
+           *         "message": "Not found.",
+           *         "status": 404
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
+  postInvitesAccept: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** @description Password used to authenticate the account. */
+          password: string;
+          token: string;
+          /** @description Username of the account. */
+          username: string;
+        };
+      };
+    };
+    responses: {
+      /** @description The operation completed successfully. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /**
+             * @description Whether the operation succeeded.
+             * @constant
+             */
+            ok: true;
+          };
+        };
+      };
+      /** @description Bad request. */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "bad-request",
+           *         "message": "Bad request.",
+           *         "status": 400
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
   getLinks: {
     parameters: {
       query?: {
@@ -8065,6 +8365,7 @@ export interface operations {
             count: number;
             /** @description Data returned by the operation. */
             data: ({
+              askEnabled: boolean;
               /**
                * Format: date-time
                * @description Date and time the record was created.
@@ -11336,6 +11637,7 @@ export interface operations {
             count: number;
             /** @description Data returned by the operation. */
             data: ({
+              askEnabled: boolean;
               /**
                * Format: date-time
                * @description Date and time the record was created.
@@ -11766,6 +12068,7 @@ export interface operations {
             createdAt: string;
             /** @description ID of the user who created the resource. */
             createdBy: {
+              askEnabled: boolean;
               /**
                * Format: date-time
                * @description Date and time the record was created.
@@ -12016,6 +12319,7 @@ export interface operations {
             /** @description Username of the account. */
             username: string;
             websites: {
+              askEnabled: boolean;
               /**
                * Format: date-time
                * @description Date and time the record was created.
@@ -12414,6 +12718,7 @@ export interface operations {
             count: number;
             /** @description Data returned by the operation. */
             data: ({
+              askEnabled: boolean;
               /**
                * Format: date-time
                * @description Date and time the record was created.
@@ -13403,32 +13708,22 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json':
-            | {
-                /** @description Error details returned when the operation fails. */
-                error: {
-                  code: string;
-                  /** @description Human-readable explanation of the result. */
-                  message: string;
-                  status: number;
-                };
-              }
-            | {
-                answer: string;
-                evidence: {
-                  /** @description Data returned by the operation. */
-                  data: {
-                    [key: string]: unknown;
-                  };
-                  input: {
-                    [key: string]: unknown;
-                  };
-                  /** @description Title of the page. */
-                  title: string;
-                  tool: string;
-                }[];
-                ungrounded: string[];
+          'application/json': {
+            answer: string;
+            evidence: {
+              /** @description Data returned by the operation. */
+              data: {
+                [key: string]: unknown;
               };
+              input: {
+                [key: string]: unknown;
+              };
+              /** @description Title of the page. */
+              title: string;
+              tool: string;
+            }[];
+            ungrounded: string[];
+          };
         };
       };
       /** @description Bad request. */
@@ -13467,21 +13762,22 @@ export interface operations {
           'application/json': components['schemas']['ApiError'];
         };
       };
-      /** @description The operation completed successfully. */
-      429: {
+      /** @description Forbidden. */
+      403: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          'application/json': {
-            /** @description Error details returned when the operation fails. */
-            error: {
-              code: string;
-              /** @description Human-readable explanation of the result. */
-              message: string;
-              status: number;
-            };
-          };
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "forbidden",
+           *         "message": "Forbidden.",
+           *         "status": 403
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
         };
       };
       /** @description Service unavailable. */
@@ -25306,6 +25602,7 @@ export interface operations {
         };
         content: {
           'application/json': {
+            askEnabled: boolean;
             /**
              * Format: date-time
              * @description Date and time the record was created.
