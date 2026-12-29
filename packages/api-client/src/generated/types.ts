@@ -678,6 +678,25 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/me/ai-key': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get me ai key */
+    get: operations['getMeAiKey'];
+    put?: never;
+    /** Create or update me ai key */
+    post: operations['postMeAiKey'];
+    /** Delete me ai key */
+    delete: operations['deleteMeAiKey'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/me/api-keys': {
     parameters: {
       query?: never;
@@ -3350,7 +3369,6 @@ export interface components {
       y: number;
     };
     UpdateWebsiteRequest: {
-      askEnabled?: boolean;
       /** @description Domain name associated with the resource. */
       domain?: string;
       /** @description Display name of the resource. */
@@ -3361,7 +3379,6 @@ export interface components {
       shareId?: string | null;
     };
     Website: {
-      askEnabled: boolean;
       /** @description Date and time the record was created. */
       createdAt: string | null;
       /** @description ID of the user who created the resource. */
@@ -5103,7 +5120,6 @@ export interface operations {
             count: number;
             /** @description Data returned by the operation. */
             data: ({
-              askEnabled: boolean;
               /**
                * Format: date-time
                * @description Date and time the record was created.
@@ -7893,6 +7909,179 @@ export interface operations {
       };
     };
   };
+  getMeAiKey: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The operation completed successfully. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            last4: string;
+            model: string;
+            provider: 'gemini' | 'openai' | 'openrouter';
+          };
+        };
+      };
+      /** @description Unauthorized. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "unauthorized",
+           *         "message": "Unauthorized.",
+           *         "status": 401
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
+  postMeAiKey: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          key: unknown;
+          model: unknown;
+          /** @enum {string} */
+          provider: 'gemini' | 'openai' | 'openrouter';
+        };
+      };
+    };
+    responses: {
+      /** @description The operation completed successfully. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            last4: string;
+            model: string;
+            provider: string;
+          };
+        };
+      };
+      /** @description Bad request. */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "bad-request",
+           *         "message": "Bad request.",
+           *         "status": 400
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+      /** @description Unauthorized. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "unauthorized",
+           *         "message": "Unauthorized.",
+           *         "status": 401
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+      /** @description Not found. */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "not-found",
+           *         "message": "Not found.",
+           *         "status": 404
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
+  deleteMeAiKey: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The operation completed successfully. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /**
+             * @description Whether the operation succeeded.
+             * @constant
+             */
+            ok: true;
+          };
+        };
+      };
+      /** @description Unauthorized. */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "error": {
+           *         "code": "unauthorized",
+           *         "message": "Unauthorized.",
+           *         "status": 401
+           *       }
+           *     }
+           */
+          'application/json': components['schemas']['ApiError'];
+        };
+      };
+    };
+  };
   getMyApiKeys: {
     parameters: {
       query?: never;
@@ -8365,7 +8554,6 @@ export interface operations {
             count: number;
             /** @description Data returned by the operation. */
             data: ({
-              askEnabled: boolean;
               /**
                * Format: date-time
                * @description Date and time the record was created.
@@ -11637,7 +11825,6 @@ export interface operations {
             count: number;
             /** @description Data returned by the operation. */
             data: ({
-              askEnabled: boolean;
               /**
                * Format: date-time
                * @description Date and time the record was created.
@@ -11975,6 +12162,7 @@ export interface operations {
         content: {
           'application/json': {
             _count: {
+              aiKey: number;
               /** @description API keys associated with the user. */
               apiKeys: number;
               /** @description Boards associated with the user. */
@@ -11994,6 +12182,19 @@ export interface operations {
               twoFactorOtpUseds: number;
               twoFactorRateLimit: number;
               websites: number;
+            };
+            aiKey: {
+              /**
+               * Format: date-time
+               * @description Date and time the record was created.
+               */
+              createdAt: string;
+              keyEncrypted: string;
+              last4: string;
+              model: string;
+              provider: string;
+              /** @description ID of the associated user. */
+              userId: string;
             };
             /** @description API keys associated with the user. */
             apiKeys: {
@@ -12068,7 +12269,6 @@ export interface operations {
             createdAt: string;
             /** @description ID of the user who created the resource. */
             createdBy: {
-              askEnabled: boolean;
               /**
                * Format: date-time
                * @description Date and time the record was created.
@@ -12319,7 +12519,6 @@ export interface operations {
             /** @description Username of the account. */
             username: string;
             websites: {
-              askEnabled: boolean;
               /**
                * Format: date-time
                * @description Date and time the record was created.
@@ -12718,7 +12917,6 @@ export interface operations {
             count: number;
             /** @description Data returned by the operation. */
             data: ({
-              askEnabled: boolean;
               /**
                * Format: date-time
                * @description Date and time the record was created.
@@ -13756,24 +13954,6 @@ export interface operations {
            *         "code": "unauthorized",
            *         "message": "Unauthorized.",
            *         "status": 401
-           *       }
-           *     }
-           */
-          'application/json': components['schemas']['ApiError'];
-        };
-      };
-      /** @description Forbidden. */
-      403: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          /**
-           * @example {
-           *       "error": {
-           *         "code": "forbidden",
-           *         "message": "Forbidden.",
-           *         "status": 403
            *       }
            *     }
            */
@@ -25602,7 +25782,6 @@ export interface operations {
         };
         content: {
           'application/json': {
-            askEnabled: boolean;
             /**
              * Format: date-time
              * @description Date and time the record was created.

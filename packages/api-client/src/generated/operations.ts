@@ -210,6 +210,14 @@ export const operations = {
     queryParams: [],
     hasBody: false,
   },
+  deleteMeAiKey: {
+    operationId: 'deleteMeAiKey',
+    method: 'delete',
+    path: '/api/me/ai-key',
+    pathParams: [],
+    queryParams: [],
+    hasBody: false,
+  },
   deleteMyApiKey: {
     operationId: 'deleteMyApiKey',
     method: 'delete',
@@ -942,6 +950,14 @@ export const operations = {
     operationId: 'getMe',
     method: 'get',
     path: '/api/me',
+    pathParams: [],
+    queryParams: [],
+    hasBody: false,
+  },
+  getMeAiKey: {
+    operationId: 'getMeAiKey',
+    method: 'get',
+    path: '/api/me/ai-key',
     pathParams: [],
     queryParams: [],
     hasBody: false,
@@ -3361,6 +3377,14 @@ export const operations = {
     queryParams: [],
     hasBody: true,
   },
+  postMeAiKey: {
+    operationId: 'postMeAiKey',
+    method: 'post',
+    path: '/api/me/ai-key',
+    pathParams: [],
+    queryParams: [],
+    hasBody: true,
+  },
   postWebsitesWebsiteIdAsk: {
     operationId: 'postWebsitesWebsiteIdAsk',
     method: 'post',
@@ -3875,6 +3899,17 @@ export abstract class GeneratedUmamiClient {
   }
 
   /**
+   * Delete me ai key
+   * `DELETE /api/me/ai-key`
+   */
+  deleteMeAiKey(
+    input?: OperationInput<'deleteMeAiKey'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'deleteMeAiKey'>> {
+    return this.execute('deleteMeAiKey', input, options);
+  }
+
+  /**
    * Delete an API key
    * Deletes an API key belonging to the current user, revoking its access. Available on self-hosted installations.
    * `DELETE /api/me/api-keys/{keyId}`
@@ -4303,6 +4338,17 @@ export abstract class GeneratedUmamiClient {
     options?: RequestOptions,
   ): Promise<OperationOutput<'getMe'>> {
     return this.execute('getMe', input, options);
+  }
+
+  /**
+   * Get me ai key
+   * `GET /api/me/ai-key`
+   */
+  getMeAiKey(
+    input?: OperationInput<'getMeAiKey'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'getMeAiKey'>> {
+    return this.execute('getMeAiKey', input, options);
   }
 
   /**
@@ -5536,6 +5582,17 @@ export abstract class GeneratedUmamiClient {
     options?: RequestOptions,
   ): Promise<OperationOutput<'postInvitesAccept'>> {
     return this.execute('postInvitesAccept', input, options);
+  }
+
+  /**
+   * Create or update me ai key
+   * `POST /api/me/ai-key`
+   */
+  postMeAiKey(
+    input: OperationInput<'postMeAiKey'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'postMeAiKey'>> {
+    return this.execute('postMeAiKey', input, options);
   }
 
   /**

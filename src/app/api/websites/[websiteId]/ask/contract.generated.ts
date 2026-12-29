@@ -157,23 +157,6 @@ const operation1 = defineOperation({
           },
         },
       },
-      '403': {
-        description: 'Forbidden.',
-        content: {
-          'application/json': {
-            example: {
-              error: {
-                message: 'Forbidden.',
-                code: 'forbidden',
-                status: 403,
-              },
-            },
-            schema: {
-              $ref: '#/components/schemas/ApiError',
-            },
-          },
-        },
-      },
       '503': {
         description: 'Service unavailable.',
         content: {

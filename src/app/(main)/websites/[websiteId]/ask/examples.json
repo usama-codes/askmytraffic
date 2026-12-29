@@ -1,0 +1,236 @@
+[
+  {
+    "question": "Which channel changed the most this week?",
+    "answer": "The direct channel changed the most this week, decreasing by 127 visitors compared to the previous week.\n\n- Direct traffic dropped from 1595 to 1468 visitors.\n- Organic search followed with a decrease of 80 visitors (from 824 to 744).\n- Organic social decreased by 68 visitors (from 583 to 515).\n- Referral traffic decreased by 58 visitors (from 421 to 363).",
+    "evidence": [
+      {
+        "tool": "compare_periods",
+        "title": "Compared with the previous period",
+        "input": { "endAt": "2026-12-27T23:59:59.999Z", "startAt": "2026-12-21T00:00:00.000Z" },
+        "data": {
+          "range": { "startAt": "2026-12-21T00:00:00.000Z", "endAt": "2026-12-27T23:59:59.999Z" },
+          "previousRange": {
+            "startAt": "2026-12-14T00:00:00.001Z",
+            "endAt": "2026-12-20T23:59:59.999Z"
+          },
+          "current": {
+            "visitors": 3311,
+            "pageviews": 7085,
+            "visits": 3311,
+            "bounceRate": 31.1,
+            "averageVisitDurationSeconds": 108
+          },
+          "previous": {
+            "visitors": 3661,
+            "pageviews": 7725,
+            "visits": 3661,
+            "bounceRate": 32,
+            "averageVisitDurationSeconds": 105
+          },
+          "changePercent": { "visitors": -9.6, "pageviews": -8.3, "visits": -9.6 },
+          "drivers": {
+            "channel": [
+              { "name": "direct", "value": 1468, "previous": 1595, "change": -127 },
+              { "name": "organicSearch", "value": 744, "previous": 824, "change": -80 },
+              { "name": "organicSocial", "value": 515, "previous": 583, "change": -68 },
+              { "name": "referral", "value": 363, "previous": 421, "change": -58 },
+              { "name": "email", "value": 91, "previous": 117, "change": -26 }
+            ],
+            "referrer": [
+              { "name": "yahoo.com", "value": 144, "previous": 192, "change": -48 },
+              { "name": "google.com", "value": 253, "previous": 297, "change": -44 },
+              { "name": "baidu.com", "value": 164, "previous": 196, "change": -32 },
+              { "name": "x.com", "value": 60, "previous": 84, "change": -24 },
+              { "name": "linkedin.com", "value": 53, "previous": 74, "change": -21 }
+            ],
+            "country": [
+              { "name": "US", "value": 1127, "previous": 1270, "change": -143 },
+              { "name": "IN", "value": 257, "previous": 293, "change": -36 },
+              { "name": "DE", "value": 207, "previous": 238, "change": -31 },
+              { "name": "CA", "value": 118, "previous": 143, "change": -25 },
+              { "name": "NL", "value": 51, "previous": 75, "change": -24 }
+            ],
+            "device": [
+              { "name": "mobile", "value": 1302, "previous": 1510, "change": -208 },
+              { "name": "desktop", "value": 1834, "previous": 1973, "change": -139 },
+              { "name": "tablet", "value": 175, "previous": 178, "change": -3 }
+            ],
+            "path": [
+              { "name": "/", "value": 1698, "previous": 1851, "change": -153 },
+              { "name": "/pricing", "value": 1445, "previous": 1562, "change": -117 },
+              { "name": "/features", "value": 1016, "previous": 1086, "change": -70 },
+              { "name": "/signup", "value": 1017, "previous": 1075, "change": -58 },
+              { "name": "/docs/getting-started", "value": 436, "previous": 491, "change": -55 }
+            ]
+          },
+          "notes": [],
+          "lowTraffic": false
+        }
+      }
+    ],
+    "ungrounded": []
+  },
+  {
+    "question": "Which pages should I improve first?",
+    "answer": "You should focus on improving your highest-traffic and primary conversion pages, led by the home page with 1698 pageviews, pricing with 1445 pageviews, and signup with 1017 pageviews.\n\n- The home page is your most viewed page, receiving 1698 pageviews during the period.\n- The pricing page is your second most visited page with 1445 pageviews.\n- The signup page received 1017 pageviews and is also the top exit page with 1017 exits.\n- The features page received 1016 pageviews, making it another key destination for visitors.",
+    "evidence": [
+      {
+        "tool": "get_performance",
+        "title": "Get web vitals performance",
+        "input": {
+          "metric": "lcp",
+          "startAt": "2026-12-21T00:00:00.000Z",
+          "breakdown": "path",
+          "endAt": "2026-12-27T23:59:59.999Z"
+        },
+        "data": {
+          "websiteId": "90238106-ec0b-46a9-ab27-6f67123e5ca0",
+          "range": { "startAt": "2026-12-21T00:00:00.000Z", "endAt": "2026-12-27T23:59:59.999Z" },
+          "measurements": 0,
+          "vitals": {
+            "lcp": { "p50": 0, "p75": 0, "p95": 0 },
+            "inp": { "p50": 0, "p75": 0, "p95": 0 },
+            "cls": { "p50": 0, "p75": 0, "p95": 0 },
+            "fcp": { "p50": 0, "p75": 0, "p95": 0 },
+            "ttfb": { "p50": 0, "p75": 0, "p95": 0 }
+          },
+          "series": { "metric": "lcp", "unit": "day", "points": [] },
+          "breakdown": { "metric": "lcp", "type": "path", "rows": [] }
+        }
+      },
+      {
+        "tool": "get_website_metrics",
+        "title": "Get ranked website metrics",
+        "input": {
+          "endAt": "2026-12-27T23:59:59.999Z",
+          "startAt": "2026-12-21T00:00:00.000Z",
+          "type": "path",
+          "limit": 5
+        },
+        "data": {
+          "websiteId": "90238106-ec0b-46a9-ab27-6f67123e5ca0",
+          "type": "path",
+          "measure": "views",
+          "range": { "startAt": "2026-12-21T00:00:00.000Z", "endAt": "2026-12-27T23:59:59.999Z" },
+          "limit": 5,
+          "offset": 0,
+          "data": [
+            { "name": "/", "value": 1698 },
+            { "name": "/pricing", "value": 1445 },
+            { "name": "/signup", "value": 1017 },
+            { "name": "/features", "value": 1016 },
+            { "name": "/docs/getting-started", "value": 436 }
+          ]
+        }
+      },
+      {
+        "tool": "get_website_stats",
+        "title": "Get website stats",
+        "input": {
+          "compare": "prev",
+          "startAt": "2026-12-21T00:00:00.000Z",
+          "endAt": "2026-12-27T23:59:59.999Z"
+        },
+        "data": {
+          "websiteId": "90238106-ec0b-46a9-ab27-6f67123e5ca0",
+          "range": { "startAt": "2026-12-21T00:00:00.000Z", "endAt": "2026-12-27T23:59:59.999Z" },
+          "current": {
+            "pageviews": 7085,
+            "visitors": 3311,
+            "visits": 3311,
+            "bounces": 1029,
+            "bounceRate": 31.1,
+            "averageVisitDurationSeconds": 108,
+            "viewsPerVisit": 2.14
+          },
+          "previous": {
+            "pageviews": 7725,
+            "visitors": 3661,
+            "visits": 3661,
+            "bounces": 1170,
+            "bounceRate": 32,
+            "averageVisitDurationSeconds": 105,
+            "viewsPerVisit": 2.11
+          },
+          "compare": "prev",
+          "changePercent": {
+            "pageviews": -8.3,
+            "visitors": -9.6,
+            "visits": -9.6,
+            "bounces": -12.1,
+            "bounceRate": -2.8,
+            "averageVisitDurationSeconds": 2.9,
+            "viewsPerVisit": 1.4
+          }
+        }
+      },
+      {
+        "tool": "get_website_metrics",
+        "title": "Get ranked website metrics",
+        "input": {
+          "startAt": "2026-12-21T00:00:00.000Z",
+          "type": "exit",
+          "limit": 5,
+          "endAt": "2026-12-27T23:59:59.999Z"
+        },
+        "data": {
+          "websiteId": "90238106-ec0b-46a9-ab27-6f67123e5ca0",
+          "type": "exit",
+          "measure": "views",
+          "range": { "startAt": "2026-12-21T00:00:00.000Z", "endAt": "2026-12-27T23:59:59.999Z" },
+          "limit": 5,
+          "offset": 0,
+          "data": [
+            { "name": "/signup", "value": 1017 },
+            { "name": "/pricing", "value": 428 },
+            { "name": "/features", "value": 338 },
+            { "name": "/", "value": 260 },
+            { "name": "/login", "value": 258 }
+          ]
+        }
+      }
+    ],
+    "ungrounded": []
+  },
+  {
+    "question": "What was my busiest day?",
+    "answer": "Your busiest day for pageviews during the week of December 21 to December 27, 2026, was December 25 with 1,248 pageviews.\n\n- December 25 also recorded the highest number of visits with 588 visits.\n- December 21 was the second busiest day with 1,246 pageviews and 569 visits.\n- Traffic was lowest on December 27 with 630 pageviews and 304 visits.\n- Across the entire week, the site received a total of 7,085 pageviews and 3,311 visits.",
+    "evidence": [
+      {
+        "tool": "get_website_traffic",
+        "title": "Get website traffic over time",
+        "input": {
+          "unit": "day",
+          "startAt": "2026-12-21T00:00:00.000Z",
+          "endAt": "2026-12-27T23:59:59.999Z"
+        },
+        "data": {
+          "websiteId": "90238106-ec0b-46a9-ab27-6f67123e5ca0",
+          "range": { "startAt": "2026-12-21T00:00:00.000Z", "endAt": "2026-12-27T23:59:59.999Z" },
+          "unit": "day",
+          "pageviews": [
+            { "date": "2026-12-21T00:00:00Z", "value": 1246 },
+            { "date": "2026-12-22T00:00:00Z", "value": 1079 },
+            { "date": "2026-12-23T00:00:00Z", "value": 1137 },
+            { "date": "2026-12-24T00:00:00Z", "value": 1018 },
+            { "date": "2026-12-25T00:00:00Z", "value": 1248 },
+            { "date": "2026-12-26T00:00:00Z", "value": 727 },
+            { "date": "2026-12-27T00:00:00Z", "value": 630 }
+          ],
+          "visits": [
+            { "date": "2026-12-21T00:00:00Z", "value": 569 },
+            { "date": "2026-12-22T00:00:00Z", "value": 503 },
+            { "date": "2026-12-23T00:00:00Z", "value": 534 },
+            { "date": "2026-12-24T00:00:00Z", "value": 485 },
+            { "date": "2026-12-25T00:00:00Z", "value": 588 },
+            { "date": "2026-12-26T00:00:00Z", "value": 328 },
+            { "date": "2026-12-27T00:00:00Z", "value": 304 }
+          ],
+          "busiest": { "date": "2026-12-25T00:00:00Z", "value": 1248 },
+          "total": { "pageviews": 7085, "visits": 3311 }
+        }
+      }
+    ],
+    "ungrounded": []
+  }
+]

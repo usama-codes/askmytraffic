@@ -161,3 +161,20 @@
     grid-template-columns: minmax(0, 1fr) 64px 52px;
   }
 }
+.keyForm {
+  display: grid;
+  gap: 14px;
+  max-width: 480px;
+}
+.keyForm label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+.keyForm label .input {
+  font-weight: 400;
+}
+.keyForm a {
+  text-decoration: underline;
+  width: fit-content;
+}

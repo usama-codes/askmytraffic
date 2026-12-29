@@ -33,6 +33,7 @@ model User {
   twoFactorOtpUseds    TwoFactorOtpUsed[]
   twoFactorRateLimit   TwoFactorRateLimit?
   apiKeys              ApiKey[]
+  aiKey                AiKey?
 
   @@map("user")
 }
@@ -109,7 +110,6 @@ model Website {
 
   recorderEnabled Boolean @default(false) @map("recorder_enabled")
   replayConfig    Json?   @map("replay_config")
-  askEnabled      Boolean @default(false) @map("ask_enabled")
 
   user                User?                @relation("user", fields: [userId], references: [id])
   createUser          User?                @relation("createUser", fields: [createdBy], references: [id])
@@ -582,6 +582,20 @@ model ErrorRateLimit {
   count     Int
 
   @@map("error_rate_limit")
+}
+
+/// The key each person uses for Ask on a shared copy.
+model AiKey {
+  userId       String   @id @map("user_id") @db.Uuid
+  provider     String   @db.VarChar(20)
+  model        String   @db.VarChar(100)
+  keyEncrypted String   @map("key_encrypted")
+  last4        String   @db.Char(4)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("ai_key")
 }
 
 model Invite {

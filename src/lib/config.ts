@@ -5,6 +5,7 @@ import { isHosted } from '@/lib/hosted';
 export type Config = {
   aiEnabled: boolean;
   cloudMode: boolean;
+  demo: boolean;
   faviconUrl?: string;
   hosted: boolean;
   linksUrl?: string;
@@ -24,6 +25,7 @@ export function getConfig(): Config {
   return {
     aiEnabled: isAiEnabled(),
     cloudMode: !!process.env.CLOUD_MODE,
+    demo: !!process.env.DEMO_MODE,
     faviconUrl: process.env.FAVICON_URL,
     hosted: isHosted(),
     linksUrl: process.env.LINKS_URL,

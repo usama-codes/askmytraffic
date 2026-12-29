@@ -45,10 +45,11 @@ export default function () {
 
       <h2>Ask and AI</h2>
       <p>
-        Ask is off until the website’s owner turns it on. When someone then asks a question, the
-        question and the website’s totals, page names, referrers and notes are sent to Google
-        Gemini. Google may use them to improve its products, and people at Google may read them. We
-        do not send individual visitors’ records.
+        Ask works only for people who add their own key for an AI service: Google Gemini, OpenAI or
+        OpenRouter. When they ask a question, the question and the website’s totals, page names,
+        referrers and notes are sent to that service, under its terms. Free plans may use them to
+        improve their products. We do not send individual visitors’ records. Keys are stored
+        encrypted, and are deleted when you remove them or your account is deleted.
       </p>
 
       <h2>Where data is kept, and for how long</h2>

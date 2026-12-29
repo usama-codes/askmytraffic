@@ -36,15 +36,28 @@ const RETRY_DELAY = 1500;
 
 const TIMEOUT = Number(process.env.AI_TIMEOUT_MS) || 60_000;
 
+export interface AiConnection {
+  baseUrl: string;
+  model: string;
+  key?: string;
+}
+
+/** The connection set for the whole app, used on private copies. */
+export function getAppConnection(): AiConnection | null {
+  const { AI_BASE_URL: baseUrl, AI_MODEL: model, AI_API_KEY: key } = process.env;
+
+  return baseUrl && model ? { baseUrl, model, key } : null;
+}
+
 export function isAiEnabled() {
-  return !!(process.env.AI_BASE_URL && process.env.AI_MODEL);
+  return !!getAppConnection();
 }
 
 /** `cancelled` stops the call when the person who asked has left, so it does not use up budget. */
 export const createChat =
-  (cancelled?: AbortSignal): Chat =>
+  (cancelled?: AbortSignal, connection = getAppConnection()): Chat =>
   async (messages, tools) => {
-    if (!isAiEnabled()) {
+    if (!connection) {
       throw new AiError('ai-not-configured', 'No AI model is connected yet.');
     }
 
@@ -54,14 +67,14 @@ export const createChat =
       ...(cancelled ? [cancelled] : []),
     ]);
     const send = () =>
-      fetch(`${process.env.AI_BASE_URL.replace(/\/+$/, '')}/chat/completions`, {
+      fetch(`${connection.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
-          ...(process.env.AI_API_KEY ? { authorization: `Bearer ${process.env.AI_API_KEY}` } : {}),
+          ...(connection.key ? { authorization: `Bearer ${connection.key}` } : {}),
         },
         body: JSON.stringify({
-          model: process.env.AI_MODEL,
+          model: connection.model,
           messages,
           ...(tools.length ? { tools } : {}),
         }),
@@ -87,8 +100,11 @@ export const createChat =
         throw new AiError('ai-busy', 'The AI model is over its limit. Try again in a minute.');
       }
 
-      if ([401, 403, 404].includes(response.status)) {
-        throw new AiError('ai-rejected', 'The AI model rejected the request. Check its settings.');
+      if ([400, 401, 403, 404].includes(response.status)) {
+        throw new AiError(
+          'ai-rejected',
+          'The AI service rejected the request. Check the key and model.',
+        );
       }
 
       throw new AiError('ai-unavailable', 'The AI model had a problem. Try again in a moment.');
